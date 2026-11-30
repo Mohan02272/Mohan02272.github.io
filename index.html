@@ -464,6 +464,37 @@
             }
         }
 
+        /* ================= VISUAL POLISH ================= */
+        body { background: radial-gradient(ellipse at 12% 0%, rgba(14,165,233,.12), transparent 34%), #080f1d; }
+        nav { backdrop-filter: blur(14px); background: rgba(8,15,29,.88); }
+        .logo { letter-spacing: 2px; }
+        .hero { position: relative; overflow: hidden; }
+        .hero h1 { letter-spacing: -1.8px; }
+        .hero h2 { line-height: 1.4; }
+        .profile-photo { box-shadow: 0 0 0 8px rgba(56,189,248,.08), 0 15px 45px rgba(0,0,0,.3); }
+        .terminal { box-shadow: 0 25px 70px rgba(0,0,0,.38); border-color: #29415d; }
+        .stat, .project, .skill, .education-card { box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+        .stat, .project, .skill, .education-card, .contact-box { border-radius: 16px; }
+        .project { display: flex; flex-direction: column; min-height: 100%; }
+        .project .tech { margin-top: auto; }
+        .project:hover, .skill:hover { transform: translateY(-5px); border-color: #38bdf8; box-shadow: 0 18px 40px rgba(14,165,233,.10); }
+        .project, .skill { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+        .btn { border-radius: 9px; }
+        .btn-primary { box-shadow: 0 8px 22px rgba(56,189,248,.2); }
+        .section-title h2 { letter-spacing: -.7px; }
+        .section-title p { max-width: 650px; }
+        .contact-box { background: linear-gradient(135deg, #0f1d33, #0b1527); }
+        .contact-info a { padding: 8px 12px; border: 1px solid #1e3a5f; border-radius: 8px; }
+        .contact-info a:hover { background: #082f49; }
+        @media (max-width: 850px) {
+            .hero-grid { gap: 35px; }
+            section { padding: 68px 0; }
+            .section-title h2 { font-size: 29px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+        }
+
     </style>
 </head>
 
@@ -530,10 +561,7 @@
 
 
             <p>
-                Server & Network Engineer with hands-on experience in
-                IT infrastructure operations, production environment support,
-                server administration, network monitoring, incident
-                troubleshooting, automation and service availability.
+                Server & Network Engineer with hands-on experience supporting 200+ virtual machines and 25+ physical servers, alongside enterprise networking, firewall operations, infrastructure monitoring, virtualization and automation.
             </p>
 
 
@@ -611,7 +639,7 @@
                 </p>
 
                 <p>
-                    Linux | Windows | Cisco | MikroTik
+                    Linux | Windows | Cisco | Palo Alto
                 </p>
 
 
@@ -629,7 +657,7 @@
                 </p>
 
                 <p>
-                    KVM | Proxmox | Docker
+                    Proxmox | KVM | Docker | Kubernetes
                 </p>
 
 
@@ -697,13 +725,13 @@
                 </div>
 
                 <div class="stat">
-                    <h3>60+</h3>
-                    <p>Virtual Machines</p>
+                    <h3>200+</h3>
+                    <p>Virtual Machines Worked On</p>
                 </div>
 
                 <div class="stat">
-                    <h3>16+</h3>
-                    <p>Physical Servers</p>
+                    <h3>25+</h3>
+                    <p>Physical Servers Worked On</p>
                 </div>
 
                 <div class="stat">
@@ -983,6 +1011,13 @@
 
             </div>
 
+
+            <div class="project">
+                <h3>Kubernetes Multi-Node Learning Lab</h3>
+                <p>Prepared a three-node Kubernetes learning environment using Ubuntu virtual machines, with one control-plane node and two worker nodes to explore container orchestration fundamentals.</p>
+                <div class="tech"><span>Kubernetes</span><span>Ubuntu 22.04</span><span>Proxmox</span><span>Docker</span><span>Linux</span></div>
+                <p style="margin-top: 18px; margin-bottom: 0;"><a href="projects/kubernetes-multinode-lab.html" style="color: #38bdf8; font-weight: bold;">View project details →</a></p>
+            </div>
 
             <div class="project">
 
