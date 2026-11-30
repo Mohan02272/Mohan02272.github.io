@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Public technical case study: a four-node Proxmox VE cluster integrated with Ceph distributed storage.">
+    <title>Proxmox VE & Ceph Cluster | Rashedul Islam Mohan</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; background: #0b1120; color: #e5e7eb; line-height: 1.7; }
+        a { color: #38bdf8; text-decoration: none; }
+        .container { width: 90%; max-width: 1000px; margin: auto; }
+        header { border-bottom: 1px solid #1f2937; padding: 22px 0; }
+        .back { color: #38bdf8; }
+        main { padding: 65px 0 90px; }
+        .tag { display: inline-block; color: #7dd3fc; background: #082f49; padding: 6px 12px; border-radius: 20px; font-size: 13px; margin-bottom: 18px; }
+        h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin-bottom: 18px; }
+        h2 { font-size: 25px; margin-bottom: 18px; }
+        h3 { font-size: 18px; margin-bottom: 8px; }
+        .lead, .muted, li { color: #94a3b8; }
+        .lead { font-size: 18px; max-width: 780px; }
+        section { border-top: 1px solid #1f2937; padding: 38px 0; }
+        .stats, .nodes, .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 22px; }
+        .card, .node { background: #111827; border: 1px solid #263449; border-radius: 10px; padding: 20px; }
+        .stat { color: #38bdf8; font-size: 28px; font-weight: bold; }
+        .node { text-align: center; }
+        .node strong { display: block; color: #e5e7eb; margin-bottom: 5px; }
+        .node span { color: #94a3b8; font-size: 13px; }
+        .architecture { background: #0f172a; border: 1px solid #263449; padding: 22px; border-radius: 12px; margin-top: 22px; text-align: center; }
+        .cluster { display: inline-block; padding: 12px 22px; border: 1px solid #38bdf8; border-radius: 8px; color: #7dd3fc; margin-bottom: 18px; }
+        .storage { margin-top: 18px; color: #86efac; border: 1px solid #166534; display: inline-block; padding: 12px 22px; border-radius: 8px; }
+        ul { padding-left: 22px; }
+        li { margin: 8px 0; }
+        .note { background: #111827; border-left: 3px solid #38bdf8; padding: 16px 18px; border-radius: 5px; color: #94a3b8; margin-top: 18px; }
+        footer { border-top: 1px solid #1f2937; color: #64748b; padding: 24px 0; font-size: 13px; }
+        @media (max-width: 600px) { main { padding-top: 42px; } .card { padding: 16px; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container"><a class="back" href="../index.html">← Back to Portfolio</a></div>
+</header>
+<main class="container">
+    <span class="tag">Infrastructure Engineering · Virtualization · Distributed Storage</span>
+    <h1>Proxmox VE & Ceph Virtualization Cluster</h1>
+    <p class="lead">A four-node virtualization environment built with Proxmox VE and integrated with Ceph distributed storage, providing centralized VM management and a shared storage foundation.</p>
+
+    <div class="stats">
+        <div class="card"><div class="stat">4</div><div class="muted">Proxmox cluster nodes</div></div>
+        <div class="card"><div class="stat">3</div><div class="muted">Ceph Monitor services</div></div>
+        <div class="card"><div class="stat">2</div><div class="muted">Ceph Managers · Active/Standby</div></div>
+        <div class="card"><div class="stat">4</div><div class="muted">Ceph OSDs</div></div>
+    </div>
+
+    <section>
+        <h2>Architecture Overview</h2>
+        <p class="muted">The following is a simplified, public-safe logical view. It intentionally omits real hostnames, addresses, network layouts and organization-specific details.</p>
+        <div class="architecture">
+            <div class="cluster"><strong>Proxmox VE Cluster</strong><br><span class="muted">Centralized cluster management</span></div>
+            <div class="nodes">
+                <div class="node"><strong>Node 1</strong><span>Hypervisor + Ceph OSD</span></div>
+                <div class="node"><strong>Node 2</strong><span>Hypervisor + Ceph OSD</span></div>
+                <div class="node"><strong>Node 3</strong><span>Hypervisor + Ceph OSD</span></div>
+                <div class="node"><strong>Node 4</strong><span>Hypervisor + Ceph OSD</span></div>
+            </div>
+            <div class="storage"><strong>Ceph Distributed Storage</strong><br><span>RBD-backed VM disks</span></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Technology Stack</h2>
+        <div class="grid">
+            <div class="card"><h3>Proxmox VE 8.4</h3><p class="muted">Clustered virtualization management</p></div>
+            <div class="card"><h3>Ceph</h3><p class="muted">Distributed storage platform</p></div>
+            <div class="card"><h3>KVM / QEMU</h3><p class="muted">Virtual machine execution</p></div>
+            <div class="card"><h3>Ceph RBD</h3><p class="muted">Block storage integration for VM disks</p></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Implementation Highlights</h2>
+        <ul>
+            <li>Installed Proxmox VE on available physical server hardware and formed a four-node cluster.</li>
+            <li>Configured three Ceph Monitors to participate in monitor quorum.</li>
+            <li>Configured two Ceph Managers in Active/Standby roles.</li>
+            <li>Deployed four Ceph OSD services for distributed storage.</li>
+            <li>Integrated Ceph RBD storage with Proxmox VE for virtual machine disk provisioning.</li>
+            <li>Validated cluster and storage status; the recorded Ceph health state during the documented check was <strong>HEALTH_OK</strong>.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Engineering Concepts Applied</h2>
+        <ul>
+            <li>Hypervisor and cluster administration</li>
+            <li>Distributed storage architecture and block storage integration</li>
+            <li>Monitor quorum and manager high-availability roles</li>
+            <li>Linux system administration and infrastructure troubleshooting</li>
+            <li>Centralized resource and virtual machine management</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Scope & Technical Notes</h2>
+        <p class="muted">This case study describes the architecture and components implemented, not a claim that every high-availability or disaster-recovery scenario was tested. VM automatic failover, backup recovery objectives, replication policy, capacity figures and performance benchmarks are not published here because they were not verified for public disclosure.</p>
+        <div class="note">Security note: This page is intentionally sanitized for public viewing. It does not disclose private IP addresses, internal hostnames, organization names, physical asset identifiers, storage pool names, network topology or operational credentials.</div>
+    </section>
+</main>
+<footer><div class="container">© 2026 Rashedul Islam Mohan · <a href="../index.html">Portfolio Home</a></div></footer>
+</body>
+</html>
