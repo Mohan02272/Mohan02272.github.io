@@ -495,6 +495,86 @@
             *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
         }
 
+
+        /* ================= PREMIUM VISUAL SYSTEM ================= */
+        :root {
+            --bg: #070b18;
+            --surface: rgba(17, 25, 46, .82);
+            --line: rgba(148, 163, 184, .16);
+            --muted: #a3b2c8;
+            --cyan: #67e8f9;
+            --violet: #a78bfa;
+        }
+        body {
+            background:
+              radial-gradient(ellipse at 8% 4%, rgba(14,165,233,.17), transparent 32%),
+              radial-gradient(ellipse at 92% 18%, rgba(124,58,237,.16), transparent 30%),
+              radial-gradient(ellipse at 50% 75%, rgba(8,145,178,.08), transparent 36%),
+              linear-gradient(145deg, #070b18 0%, #0a1021 48%, #080d1b 100%);
+            background-attachment: fixed;
+        }
+        nav { border-bottom: 1px solid rgba(148,163,184,.14); box-shadow: 0 12px 35px rgba(0,0,0,.18); }
+        .logo { color: #8be9ff; text-shadow: 0 0 24px rgba(56,189,248,.35); }
+        .tag { background: rgba(14,165,233,.11); border: 1px solid rgba(103,232,249,.22); color: #a5f3fc; letter-spacing: 1.5px; }
+        .hero { min-height: 88vh; }
+        .hero-grid { gap: 72px; }
+        .hero h1 { font-size: clamp(42px, 5vw, 66px); }
+        .hero h1 span { background: linear-gradient(100deg,#67e8f9,#818cf8 55%,#c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p, .about-text p, .experience ul, .project p, .skill p, .education-card p { color: #a6b4ca; }
+        .terminal, .stat, .project, .skill, .education-card, .contact-box {
+            background: linear-gradient(145deg, rgba(20,30,54,.91), rgba(11,19,37,.92));
+            border: 1px solid var(--line);
+            box-shadow: 0 22px 55px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035);
+            backdrop-filter: blur(16px);
+        }
+        .terminal { border-color: rgba(103,232,249,.2); }
+        .terminal-header { background: rgba(148,163,184,.08); border-bottom: 1px solid var(--line); }
+        section { border-top-color: rgba(148,163,184,.1); }
+        .section-title h2 { font-size: clamp(29px,3vw,37px); }
+        .section-title h2:after { content:""; display:block; width:48px; height:3px; margin-top:13px; border-radius:4px; background:linear-gradient(90deg,#67e8f9,#a78bfa); }
+        .projects { gap:24px; }
+        .project { padding:0 0 26px; overflow:hidden; border-radius:18px; }
+        .project > h3, .project > p:not(.project-link), .project > .tech, .project > p:has(a) { margin-left:26px; margin-right:26px; }
+        .project > h3 { margin-top:22px; font-size:20px; }
+        .project-visual {
+            height:190px; position:relative; overflow:hidden; display:flex; align-items:center;
+            gap:20px; padding:28px; isolation:isolate;
+            background:linear-gradient(125deg,#102d48,#182044 58%,#30204b);
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+        .project-visual:before {
+            content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.11);
+            border-radius:50%; right:-45px; top:-95px; box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.018);
+        }
+        .project-visual:after {
+            content:""; position:absolute; width:150px; height:150px; border-radius:50%; left:35%; bottom:-115px;
+            background:rgba(103,232,249,.18); filter:blur(25px); z-index:-1;
+        }
+        .project-visual img { width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(0,0,0,.3)); z-index:1; }
+        .project-visual span { color:#e0f2fe; font-size:15px; font-weight:700; letter-spacing:.2px; max-width:190px; line-height:1.4; z-index:1; }
+        .project-visual i { position:absolute; right:20px; bottom:16px; font-style:normal; font-size:9px; letter-spacing:2px; color:rgba(226,232,240,.48); }
+        .visual-powershell { background:linear-gradient(125deg,#102b50,#172d55 55%,#25265a); }
+        .visual-minio { background:linear-gradient(125deg,#392319,#4b2c27 55%,#1e293b); }
+        .visual-proxmox { background:linear-gradient(125deg,#3a1c29,#302044 55%,#172554); }
+        .visual-kubernetes { background:linear-gradient(125deg,#102e55,#173c70 55%,#24275b); }
+        .visual-cisco { background:linear-gradient(125deg,#123b43,#15364b 55%,#22204b); }
+        .project:hover { transform:translateY(-7px); border-color:rgba(103,232,249,.42); box-shadow:0 28px 65px rgba(0,0,0,.32),0 0 35px rgba(56,189,248,.07); }
+        .project .tech span { background:rgba(8,145,178,.09); border-color:rgba(103,232,249,.16); color:#a5f3fc; }
+        .skill:hover, .stat:hover, .education-card:hover { border-color:rgba(167,139,250,.35); transform:translateY(-3px); }
+        .skill, .stat, .education-card { transition:transform .25s ease,border-color .25s ease; }
+        .stat h3, .skill h3, .company { color:#7dd3fc; }
+        .btn-primary { background:linear-gradient(110deg,#67e8f9,#60a5fa 55%,#a78bfa); border:0; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(56,189,248,.28); }
+        .btn-secondary { background:rgba(148,163,184,.055); border-color:rgba(148,163,184,.22); }
+        .contact-box { background:linear-gradient(125deg,rgba(14,34,57,.96),rgba(34,27,66,.92)); }
+        .contact-info a { border-color:rgba(103,232,249,.18); color:#a5f3fc; }
+        .contact-info a:hover { background:rgba(14,165,233,.12); }
+        footer { border-top-color:rgba(148,163,184,.12); }
+        @media(max-width:850px) {
+            .hero-grid { gap:38px; }
+            .project-visual { height:155px; }
+        }
+
     </style>
 </head>
 
@@ -891,6 +971,7 @@
 
             <div class="project">
 
+                <div class="project-visual visual-zabbix"><div class="visual-glow"></div><img src="https://cdn.simpleicons.org/zabbix/ffffff" alt="Enterprise Infrastructure Monitoring technology logo" loading="lazy"><span>Zabbix • Infrastructure observability</span><i>PROJECT / LAB</i></div>
                 <h3>
                     Enterprise Infrastructure Monitoring
                 </h3>
@@ -919,6 +1000,7 @@
 
             <div class="project">
 
+                <div class="project-visual visual-powershell"><div class="visual-glow"></div><img src="https://cdn.simpleicons.org/powershell/ffffff" alt="SSL Certificate Monitoring & Automation technology logo" loading="lazy"><span>PowerShell • SSL/TLS automation</span><i>PROJECT / LAB</i></div>
                 <h3>
                     SSL Certificate Monitoring & Automation
                 </h3>
@@ -945,6 +1027,7 @@
 
             <div class="project">
 
+                <div class="project-visual visual-minio"><div class="visual-glow"></div><img src="https://cdn.simpleicons.org/minio/ffffff" alt="Container & Object Storage technology logo" loading="lazy"><span>MinIO • Object storage</span><i>PROJECT / LAB</i></div>
                 <h3>
                     Container & Object Storage
                 </h3>
@@ -971,6 +1054,7 @@
 
             <div class="project">
 
+                <div class="project-visual visual-proxmox"><div class="visual-glow"></div><img src="https://cdn.simpleicons.org/proxmox/ffffff" alt="Proxmox VE & Ceph Virtualization Cluster technology logo" loading="lazy"><span>Proxmox VE • Ceph cluster</span><i>PROJECT / LAB</i></div>
                 <h3>
                     Proxmox VE & Ceph Virtualization Cluster
                 </h3>
@@ -1002,6 +1086,7 @@
 
 
             <div class="project">
+                <div class="project-visual visual-kubernetes"><div class="visual-glow"></div><img src="https://cdn.simpleicons.org/kubernetes/ffffff" alt="Kubernetes Multi-Node Learning Lab technology logo" loading="lazy"><span>Kubernetes • Container orchestration</span><i>PROJECT / LAB</i></div>
                 <h3>Kubernetes Multi-Node Learning Lab</h3>
                 <p>Prepared a three-node Kubernetes learning environment using Ubuntu virtual machines, with one control-plane node and two worker nodes to explore container orchestration fundamentals.</p>
                 <div class="tech"><span>Kubernetes</span><span>Ubuntu 22.04</span><span>Proxmox</span><span>Docker</span><span>Linux</span></div>
@@ -1010,6 +1095,7 @@
 
             <div class="project">
 
+                <div class="project-visual visual-cisco"><div class="visual-glow"></div><img src="https://cdn.simpleicons.org/cisco/ffffff" alt="Infrastructure & Network Operations technology logo" loading="lazy"><span>Networking • Security • Operations</span><i>PROJECT / LAB</i></div>
                 <h3>
                     Infrastructure & Network Operations
                 </h3>
